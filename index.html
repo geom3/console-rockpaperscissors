@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getComputerChoice() {
+            const choices = ['rock', 'paper', 'scissors'];
+            const randomIndex = Math.floor(Math.random() * 3);
+            return choices[randomIndex];
+        }
+
+        function getHumanChoice() {
+            const choice = prompt("Enter rock, paper, or scissors:").toLowerCase();
+
+            if (choice === 'rock' || choice === 'paper' || choice === 'scissors') {
+                return choice;
+            } else {
+                alert("Invalid choice. Please try again.");
+                return getHumanChoice();
+            }
+        }
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playGame() {
+
+            function playRound(humanChoice, computerChoice) {
+                humanChoice = humanChoice.toLowerCase();
+
+                if (humanChoice === computerChoice) {
+                    console.log("It's a tie!");
+                } else if (
+                    (humanChoice === "rock" && computerChoice === "scissors") ||
+                    (humanChoice === "paper" && computerChoice === "rock") ||
+                    (humanChoice === "scissors" && computerChoice === "paper")
+                ) {
+                    humanScore++;
+                    console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+                } else {
+                    computerScore++;
+                    console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+                }
+            }
+
+            for (let i = 0; i < 5; i++) {
+                const humanSelection = getHumanChoice();
+                const computerSelection = getComputerChoice();
+
+                playRound(humanSelection, computerSelection);
+            }
+
+            console.log(`Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+        }
+
+        playGame();
+    </script>
+</body>
+</html>
